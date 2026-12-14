@@ -34,7 +34,7 @@ const LINES = [
 const HeroColumnGrid = ({
   title = "Clean power for the industry that runs on it",
   description = "We build and run solar, wind and battery infrastructure so industrial sites cut carbon without cutting output.",
-  primaryButton = { text: "Start a project", href: "#contact" },
+  primaryButton = { text: "Start a project", href: "/kontakt" },
   imageSrc = "https://images.pexels.com/photos/442589/pexels-photo-442589.jpeg?auto=compress&cs=tinysrgb&w=1600",
   imageAlt = "",
   scrollHint = "",

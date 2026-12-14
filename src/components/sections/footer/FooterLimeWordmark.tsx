@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -14,8 +13,6 @@ type FooterLimeWordmarkProps = {
   primaryButton?: { text: string; href?: string };
   columns?: FooterColumn[];
   wordmark?: string;
-  city?: string;
-  timeZone?: string;
   copyright?: string;
   ariaLabel?: string;
   className?: string;
@@ -23,37 +20,19 @@ type FooterLimeWordmarkProps = {
 
 const defaultColumns: FooterColumn[] = [
   { title: "Leistungen", links: [{ text: "Malerarbeiten", href: "/malerarbeiten" }, { text: "Trockenbau", href: "/trockenbau" }] },
-  { title: "Kontakt", links: [{ text: "0174 8960080", href: "tel:01748960080" }, { text: "[E-MAIL]" }] },
+  { title: "Kontakt", links: [{ text: "0174 8960080", href: "tel:+491748960080" }, { text: "Anfrage senden", href: "/kontakt" }] },
 ];
-
-const formatTime = (timeZone: string) => {
-  try {
-    return new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone }).format(new Date());
-  } catch {
-    return new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
-  }
-};
 
 const FooterLimeWordmark = ({
   description = "Ihr zuverlässiger Maler- und Trockenbaubetrieb für das Unterallgäu.",
-  primaryButton = { text: "Jetzt anrufen: 0174 8960080", href: "tel:01748960080" },
+  primaryButton = { text: "Jetzt anrufen: 0174 8960080", href: "tel:+491748960080" },
   columns = defaultColumns,
-  city = "Unterallgäu",
-  timeZone = "Europe/Berlin",
   copyright = "© 2026 Maler- & Trockenbaubetrieb Kulla",
   ariaLabel,
   className,
 }: FooterLimeWordmarkProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => setTime(formatTime(timeZone));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [timeZone]);
 
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 16 },
@@ -111,9 +90,6 @@ const FooterLimeWordmark = ({
         </div>
         <div className="flex flex-col gap-4 border-t border-white/20 pt-6 lg:flex-row lg:items-center lg:justify-between">
           <motion.div {...rise(0.2)} className="flex flex-col gap-2 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-white lg:flex-row lg:gap-6">
-            <p className="whitespace-nowrap tabular-nums">
-              {city}: {time}
-            </p>
             <p className="whitespace-nowrap">{copyright}</p>
           </motion.div>
         </div>
