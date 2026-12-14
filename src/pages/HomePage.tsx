@@ -68,11 +68,7 @@ export default function HomePage() {
             },
             {
               title: "3. Angebot",
-              description: "Sie erhalten ein faires, transparentes Angebot.",
-              facts: [
-                "Faire Festpreise",
-                "Detaillierte Aufstellung"
-              ],
+              description: "Sie erhalten ein schriftliches Angebot.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3N8dBFqWNaF9SoMUD0vlEFFOzBK/uploaded-1797258184635-8w3wlrqf.png",
               imageAlt: "3. Angebot",
               href: "#contact"

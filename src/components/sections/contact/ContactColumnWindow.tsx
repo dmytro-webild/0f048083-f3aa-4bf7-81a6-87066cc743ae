@@ -70,7 +70,7 @@ const ContactColumnWindow = ({
     <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col">
-          <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1]" />
+          <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1] text-[#2E3338]" />
           <motion.form
             onSubmit={form.onSubmit}
             initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -82,31 +82,31 @@ const ContactColumnWindow = ({
             {form.honeypot}
             {fieldDefs.map((field) => (
               <label key={field.name} className={cn("flex min-w-0 flex-col gap-2", field.wide && "sm:col-span-2")}>
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels[field.name as "name" | "company" | "email"]}</p>
+                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#4A5056] font-medium">{labels[field.name as "name" | "company" | "email"]}</p>
                 <input
                   name={field.name}
                   type={field.type}
                   required={field.name !== "company"}
-                  className="w-full min-w-0 border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground"
+                  className="w-full min-w-0 border-b border-[#DADDE0] bg-transparent py-2.5 text-[length:var(--text-body)] text-[#2E3338] outline-none transition-colors focus:border-[#2E3338]"
                 />
               </label>
             ))}
             <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
-              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels.message}</p>
-              <textarea name="message" rows={3} required className="w-full resize-none border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground" />
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#4A5056] font-medium">{labels.message}</p>
+              <textarea name="message" rows={3} required className="w-full resize-none border-b border-[#DADDE0] bg-transparent py-2.5 text-[length:var(--text-body)] text-[#2E3338] outline-none transition-colors focus:border-[#2E3338]" />
             </label>
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-pair group inline-flex items-center gap-[2px] rounded-full">
-                <div className="btn-secondary">
+                <div className="btn-primary">
                   <p className="btn-label">{form.sending ? sendingText : form.failed ? errorText : submitText}</p>
                 </div>
-                <div className="btn-secondary size-[2.5rem] shrink-0 px-0">
+                <div className="btn-primary size-[2.5rem] shrink-0 px-0">
                   <svg viewBox="0 0 16 16" aria-hidden="true" className="size-[0.875rem] group-hover:rotate-45 group-focus-visible:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
                   </svg>
                 </div>
               </button>
-              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-muted-foreground">{successText}</p>}
+              {form.sent && <p role="status" className="text-[length:var(--text-small)] text-[#4A5056]">{successText}</p>}
             </div>
           </motion.form>
         </div>

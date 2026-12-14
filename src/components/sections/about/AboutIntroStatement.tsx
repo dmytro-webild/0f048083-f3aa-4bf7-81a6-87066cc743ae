@@ -49,14 +49,14 @@ const AboutIntroStatement = ({
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: kit.fast, ease: wipe }}
-            className="origin-left bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
+            className="origin-left bg-[#2E3338] px-[0.5rem] py-[0.25rem] text-white"
           >
             <motion.p
               initial={reduce ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: kit.fast, delay: kit.fast }}
-              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
+              className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-white"
             >
               {label}
             </motion.p>
@@ -69,7 +69,7 @@ const AboutIntroStatement = ({
             stagger={0.06}
             duration={kit.base}
             ease={kit.ease}
-            className="max-w-[24em] text-balance text-[length:clamp(1.75rem,1.2rem+1.6vw,2.75rem)] leading-[1.2] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+            className="max-w-[24em] text-balance text-[length:clamp(1.75rem,1.2rem+1.6vw,2.75rem)] leading-[1.2] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] text-[#2E3338] [overflow-wrap:anywhere]"
           />
         )}
         {button && (
