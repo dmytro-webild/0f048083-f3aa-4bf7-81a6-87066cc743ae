@@ -53,14 +53,14 @@ const FaqGlyphRows = ({
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ duration: kit.fast, ease: wipe }}
-              className="origin-left bg-accent px-[0.5rem] py-[0.25rem] text-accent-foreground"
+              className="origin-left bg-[#2E3338] px-[0.5rem] py-[0.25rem] text-white"
             >
               <motion.p
                 initial={reduce ? false : { opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: kit.fast, delay: kit.fast }}
-                className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase"
+                className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-white"
               >
                 {label}
               </motion.p>
@@ -73,7 +73,7 @@ const FaqGlyphRows = ({
               stagger={0.06}
               duration={kit.base}
               ease={kit.ease}
-              className="max-w-[12em] text-balance text-[length:var(--text-h2)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+              className="max-w-[12em] text-balance text-[length:var(--text-h2)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] text-[#2E3338] [overflow-wrap:anywhere]"
             />
           )}
           {description && (
@@ -82,7 +82,7 @@ const FaqGlyphRows = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-              className="max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
+              className="max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-[#4A5056]"
             >
               {description}
             </motion.p>
@@ -110,7 +110,7 @@ const FaqGlyphRows = ({
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: kit.slow, ease: wipe, delay: Math.min(index, 6) * 0.05 }}
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-border"
+                  className="absolute inset-x-0 top-0 h-px origin-left bg-[#DADDE0]"
                 />
                 <button
                   type="button"
@@ -118,12 +118,12 @@ const FaqGlyphRows = ({
                   onClick={() => setOpen(isOpen ? -1 : index)}
                   className="flex w-full cursor-pointer items-center justify-between gap-[1rem] py-[clamp(1.25rem,2vw,1.75rem)] text-left"
                 >
-                  <p className="min-w-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.02em] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">{item.title}</p>
+                  <p className="min-w-0 text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.3] tracking-[-0.02em] [font-family:var(--font-heading)] text-[#2E3338] [overflow-wrap:anywhere]">{item.title}</p>
                   <motion.div
                     aria-hidden="true"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: reduce ? 0 : kit.base, ease: kit.ease }}
-                    className="grid size-[2.25rem] shrink-0 place-items-center rounded-full bg-input text-foreground"
+                    className="grid size-[2.25rem] shrink-0 place-items-center rounded-full bg-[#2E3338] text-white"
                   >
                     <svg viewBox="0 0 16 16" className="size-[0.875rem]" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
                       <path d="M8 2.5v11M2.5 8h11" />
@@ -143,14 +143,14 @@ const FaqGlyphRows = ({
                         initial={reduce ? false : { opacity: 0, y: "1rem" }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                        className="max-w-[40rem] pb-[clamp(1.25rem,2vw,1.75rem)] pr-[3.25rem] text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+                        className="max-w-[40rem] pb-[clamp(1.25rem,2vw,1.75rem)] pr-[3.25rem] text-[length:var(--text-body)] leading-[1.55] text-[#4A5056]"
                       >
                         {item.description}
                       </motion.p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                {index === items.length - 1 && <div aria-hidden="true" className="h-px w-full bg-border" />}
+                {index === items.length - 1 && <div aria-hidden="true" className="h-px w-full bg-[#DADDE0]" />}
               </li>
             );
           })}

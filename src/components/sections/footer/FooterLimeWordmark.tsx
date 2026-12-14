@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
-import HydraArrowPill from "@/components/kit/HydraArrowPill";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -24,26 +22,25 @@ type FooterLimeWordmarkProps = {
 };
 
 const defaultColumns: FooterColumn[] = [
-  { title: "Pages", links: [{ text: "Home" }, { text: "Projects" }, { text: "About" }, { text: "Contact" }] },
-  { title: "Social", links: [{ text: "Instagram" }, { text: "LinkedIn" }] },
+  { title: "Leistungen", links: [{ text: "Malerarbeiten", href: "/malerarbeiten" }, { text: "Trockenbau", href: "/trockenbau" }] },
+  { title: "Kontakt", links: [{ text: "0174 8960080", href: "tel:01748960080" }, { text: "[E-MAIL]" }] },
 ];
 
 const formatTime = (timeZone: string) => {
   try {
-    return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone }).format(new Date());
+    return new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone }).format(new Date());
   } catch {
-    return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+    return new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
   }
 };
 
 const FooterLimeWordmark = ({
-  description = "Start your project today. Tell us about your site and let's work together to reach your goals.",
-  primaryButton = { text: "Start a project", href: "#contact" },
+  description = "Ihr zuverlässiger Maler- und Trockenbaubetrieb für das Unterallgäu.",
+  primaryButton = { text: "Jetzt anrufen: 0174 8960080", href: "tel:01748960080" },
   columns = defaultColumns,
-  wordmark = "©Studio",
-  city = "Amsterdam",
-  timeZone = "Europe/Amsterdam",
-  copyright = "©2026 All rights reserved",
+  city = "Unterallgäu",
+  timeZone = "Europe/Berlin",
+  copyright = "© 2026 Maler- & Trockenbaubetrieb Kulla",
   ariaLabel,
   className,
 }: FooterLimeWordmarkProps) => {
@@ -66,36 +63,45 @@ const FooterLimeWordmark = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? "Footer"} data-tone="deep" className={cn("relative flex flex-col overflow-hidden bg-background pb-2 pt-[var(--section-space)] text-foreground", className)}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 grid w-[var(--container)] -translate-x-1/2 grid-cols-4">
-        {[0, 1, 2, 3].map((column) => (
-          <div key={column} className="border-l border-[color-mix(in_srgb,var(--deep-foreground)_8%,transparent)] last:border-r" />
-        ))}
-      </div>
-      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(3.5rem,7.5vw,7rem)]">
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
+    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative flex flex-col overflow-hidden bg-[#2E3338] pt-10 pb-10 text-white", className)}>
+      <div className="relative mx-auto flex w-[var(--container)] flex-col gap-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
           <div className="flex max-w-[25rem] flex-col items-start gap-4">
             {description && (
-              <motion.p {...rise(0)} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.04em]">
+              <motion.p {...rise(0)} className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.3] text-white">
                 {description}
               </motion.p>
             )}
             {primaryButton && (
               <motion.div {...rise(0.1)}>
-                <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
+                <a
+                  href={primaryButton.href ?? "#"}
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E07A2F] px-6 py-3 text-[length:var(--text-body)] font-medium text-white transition-colors hover:bg-[#c96924]"
+                >
+                  <span>{primaryButton.text}</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
+                  </svg>
+                </a>
               </motion.div>
             )}
           </div>
-          <div className="flex flex-wrap gap-x-[clamp(3rem,5.5vw,5rem)] gap-y-10">
+          <div className="flex flex-wrap gap-x-[clamp(3rem,5.5vw,5rem)] gap-y-6">
             {columns.map((column, index) => (
-              <motion.div key={column.title} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-5 lg:flex-row lg:gap-16">
-                <p className="whitespace-nowrap pt-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] before:content-['↳_']">{column.title}</p>
-                <ul className="flex flex-col gap-1">
+              <motion.div key={column.title} {...rise(0.1 + index * 0.08)} className="flex flex-col gap-3 lg:flex-row lg:gap-12">
+                <p className="whitespace-nowrap pt-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-white before:content-['↳_']">{column.title}</p>
+                <ul className="flex flex-col gap-2">
                   {column.links.map((link) => (
                     <li key={link.text}>
-                      <a href={link.href ?? "#"} className="whitespace-nowrap text-[length:var(--text-body)] leading-[1.35] tracking-[-0.03em] transition-opacity hover:opacity-70">
-                        {link.text}
-                      </a>
+                      {link.href ? (
+                        <a href={link.href} className="whitespace-nowrap text-[length:var(--text-body)] text-white underline-offset-4 transition-all hover:underline">
+                          {link.text}
+                        </a>
+                      ) : (
+                        <span className="whitespace-nowrap text-[length:var(--text-body)] text-white">
+                          {link.text}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -103,22 +109,16 @@ const FooterLimeWordmark = ({
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <MaskedLineReveal
-            tag="p"
-            lines={[wordmark]}
-            duration={kit.slow}
-            className="w-auto whitespace-nowrap text-[length:clamp(4rem,11vw,10rem)] leading-[0.95] tracking-[-0.05em] [font-family:var(--font-heading)]"
-          />
-          <motion.div {...rise(0.2)} className="flex flex-col gap-3 pb-[clamp(0.25rem,1.2vw,1rem)] font-mono text-[length:var(--text-label)] uppercase leading-[1.2] lg:flex-row lg:gap-4">
+        <div className="flex flex-col gap-4 border-t border-white/20 pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <motion.div {...rise(0.2)} className="flex flex-col gap-2 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-white lg:flex-row lg:gap-6">
             <p className="whitespace-nowrap tabular-nums">
               {city}: {time}
             </p>
             <p className="whitespace-nowrap">{copyright}</p>
           </motion.div>
         </div>
-      </footer>
-    </section>
+      </div>
+    </footer>
   );
 };
 

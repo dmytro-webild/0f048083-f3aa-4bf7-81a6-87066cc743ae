@@ -65,8 +65,7 @@ export default function Layout() {
                   href: "tel:0174 8960080"
                 },
                 {
-                  text: "info@maler-kulla.de",
-                  href: "mailto:info@maler-kulla.de"
+                  text: "[E-MAIL]"
                 },
                 {
                   text: "Anfrage senden",

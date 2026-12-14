@@ -111,7 +111,7 @@ const HeroColumnGrid = ({
           {description && (
             <motion.p
               {...rise(introDelay + 0.2)}
-              className="mt-[1.5rem] w-[min(100%,31.25rem)] text-balance text-[length:calc(var(--text-body)*1.06)] leading-[1.35] tracking-[-0.03em] text-white/90"
+              className="mt-[1.5rem] w-[min(100%,31.25rem)] text-balance text-[length:calc(var(--text-body)*1.06)] leading-[1.35] tracking-[-0.03em] text-white"
             >
               {description}
             </motion.p>

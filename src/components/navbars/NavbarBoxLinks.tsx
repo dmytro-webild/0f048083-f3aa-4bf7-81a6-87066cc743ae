@@ -95,7 +95,7 @@ const NavbarBoxLinks = ({
           </div>
           {primaryButton && (
             <div className="hidden lg:block">
-              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="deep" />
+              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
             </div>
           )}
         </div>

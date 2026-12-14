@@ -11,15 +11,15 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #e07a2f;
-  --primary-cta-text: #2a2b2d;
-  --secondary-cta: #ebeced;
-  --secondary-cta-text: #2e3338;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #2e3338;
+  --secondary-cta-text: #ffffff;
   --background-accent: #ffffff;
 
   --background: #f3f4f5;
   --foreground: #2e3338;
-  --card: #ebeced;
-  --card-foreground: var(--foreground);
+  --card: #ffffff;
+  --card-foreground: #2e3338;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
@@ -27,19 +27,19 @@
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
   --muted: #ebeced;
-  --muted-foreground: #65696c;
-  --accent: var(--background-accent);
-  --accent-foreground: #292e33;
-  --deep: #f5fafa;
-  --deep-foreground: #8c3e00;
+  --muted-foreground: #4a5056;
+  --accent: #ffffff;
+  --accent-foreground: #2e3338;
+  --deep: #2e3338;
+  --deep-foreground: #ffffff;
   --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #dfe1e2;
-  --input: #d1d3d5;
+  --destructive-foreground: #ffffff;
+  --border: #dadde0;
+  --input: #dadde0;
   --ring: var(--primary-cta);
-  --tint-1: #feffff;
+  --tint-1: #ffffff;
   --tint-2: #ffecdc;
-  --tint-3: #f2f3f4;
+  --tint-3: #f3f4f5;
 
   --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
