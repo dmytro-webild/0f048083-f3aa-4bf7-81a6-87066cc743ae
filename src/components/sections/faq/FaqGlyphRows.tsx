@@ -34,7 +34,7 @@ const FaqGlyphRows = ({
   label = "FAQ",
   title = "Questions we hear most",
   description = "Straight answers on sites, financing and running a plant with us.",
-  button = { text: "Contact us", href: "#contact" },
+  button = { text: "Contact us", href: "/kontakt" },
   items = defaults,
   ariaLabel,
   className,

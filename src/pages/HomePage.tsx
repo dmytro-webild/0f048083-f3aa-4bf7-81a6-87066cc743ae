@@ -18,7 +18,7 @@ export default function HomePage() {
           description="Qualität, Präzision und Zuverlässigkeit für Ihr Zuhause. Von der Planung bis zur perfekten Ausführung."
           primaryButton={{
             text: "Anfrage senden",
-            href: "#contact"
+            href: "/kontakt"
           }}
           imageSrc="https://storage.googleapis.com/webild/users/user_3N8dBFqWNaF9SoMUD0vlEFFOzBK/uploaded-1797258184568-jskj9rqd.png"
           imageAlt="Maler- und Trockenbau aus einer Hand"
@@ -53,7 +53,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3N8dBFqWNaF9SoMUD0vlEFFOzBK/uploaded-1797258185702-ov8a21ll.png",
               imageAlt: "1. Anfrage",
-              href: "#contact"
+              href: "/kontakt"
             },
             {
               title: "2. Besichtigung",
@@ -64,14 +64,14 @@ export default function HomePage() {
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3N8dBFqWNaF9SoMUD0vlEFFOzBK/uploaded-1797258184890-bu4z3ma8.png",
               imageAlt: "2. Besichtigung",
-              href: "#contact"
+              href: "/kontakt"
             },
             {
               title: "3. Angebot",
               description: "Sie erhalten ein schriftliches Angebot.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3N8dBFqWNaF9SoMUD0vlEFFOzBK/uploaded-1797258184635-8w3wlrqf.png",
               imageAlt: "3. Angebot",
-              href: "#contact"
+              href: "/kontakt"
             },
             {
               title: "4. Ausführung",
@@ -82,7 +82,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/worker-walking-stairs-carrying-paint_23-2148384566.jpg",
               imageAlt: "Worker walking on stairs carrying paint",
-              href: "#contact"
+              href: "/kontakt"
             }
           ]}
         />
@@ -139,12 +139,6 @@ export default function HomePage() {
           ]}
           sendingText="Wird gesendet..."
           errorText="Fehler beim Senden. Bitte erneut versuchen."
-          labels={{
-            name: "Name *",
-            company: "Ort des Objekts",
-            email: "E-Mail-Adresse",
-            message: "Ihre Nachricht *"
-          }}
         />
       </div>
     </>

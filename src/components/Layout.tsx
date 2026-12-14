@@ -41,7 +41,7 @@ export default function Layout() {
           description="Ihr zuverlässiger Maler- und Trockenbaubetrieb für das Unterallgäu. Wir bieten professionelle Leistungen aus einer Hand."
           primaryButton={{
             text: "Jetzt anrufen: 0174 8960080",
-            href: "tel:0174 8960080"
+            href: "tel:+491748960080"
           }}
           columns={[
             {
@@ -62,10 +62,7 @@ export default function Layout() {
               links: [
                 {
                   text: "0174 8960080",
-                  href: "tel:0174 8960080"
-                },
-                {
-                  text: "[E-MAIL]"
+                  href: "tel:+491748960080"
                 },
                 {
                   text: "Anfrage senden",
@@ -88,8 +85,6 @@ export default function Layout() {
             }
           ]}
           wordmark="Maler- & Trockenbaubetrieb Kulla"
-          city="Unterallgäu"
-          timeZone="Europe/Berlin"
           copyright="© 2026 Maler- & Trockenbaubetrieb Kulla"
         />
       </footer>
